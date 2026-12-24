@@ -68,9 +68,8 @@ The 6 latest posts then show on the homepage and update automatically. Until a f
 
 These still point at Squarespace and **will break when the Squarespace site is cancelled**:
 
-- [ ] All photos (`images.squarespace-cdn.com/...`, including the Earth Day / Fall Fest / planting collage photos and the historic photo): download them into `images/` and update the `src`s.
+- [x] Photos and downloads copied into `images/` and `files/` (done Dec 2026).
 - [ ] **Photo permissions:** three homepage photos (the row under the hero) belong to other organizations: Brooklyn Magazine (bird club crowd), The Wriggle (McGolrick Nights), and an Eventbrite event listing (outdoor yoga on the plaza; find out who organized it and who took the photo). Get their OK, keep the credit line, and host copies in `images/` rather than loading them from their sites. Otherwise, swap in your own photos.
-- [ ] The homepage "A park with a past" block and footer link go to the old history page (`mcgolrick.org/home-1`). Build a `history.html` and point `historyUrl` in `site.js` plus the two links in `index.html` at it.
-- [ ] Resource downloads (`mcgolrick.org/s/...` PDFs, tree coloring page, plein-air DOCX): download them into a `files/` folder and update the links.
+- [x] History page built (`history.html`); the old `/home-1` URL redirects to it.
+- [ ] The 2025 and 2026 Impact Reports are still Squarespace pages (`mcgolrick.org/2025`, `/2026`), linked from the history page. Rebuild or export them before cancelling Squarespace.
 - [ ] The Bird Club and Nature Walks post archives (not carried over yet). Decide whether to keep them.
-- [ ] History page (left out for now).

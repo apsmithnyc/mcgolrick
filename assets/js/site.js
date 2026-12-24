@@ -28,7 +28,7 @@ const CONFIG = {
   // Instagram: paste a Behold.so JSON feed URL here to show the latest posts (README → "Instagram feed")
   instagramHandle: "mcgolrickpark",
   instagramFeedUrl: "",
-  historyUrl: "https://mcgolrick.org/home-1", // TODO: point at a local history page once it exists
+  historyUrl: "history.html",
   mapUrl:
     "https://www.google.com/maps/place/Msgr.+McGolrick+Park/@40.7244763,-73.9455384,17z/data=!3m1!4b1!4m5!3m4!1s0x89c2594ec9f8eca9:0x502c61b7a733459e!8m2!3d40.7244763!4d-73.9433497",
 };
@@ -117,6 +117,7 @@ function renderHeader() {
           <a href="index.html#volunteer"><span class="dot" style="background:var(--marigold)"></span>Monthly Clean Ups</a>
         </div>
       </details>
+      <a href="history.html"${cur("history")}>History</a>
       <a href="faqs.html"${cur("faqs")}>FAQs</a>
       <a href="index.html#subscribe">Subscribe</a>
       <a href="index.html#volunteer" class="nav-volunteer">Volunteer!</a>
@@ -449,12 +450,12 @@ async function renderNextCleanup() {
    Instagram
    --------------------------------------------------------- */
 const INSTAGRAM_FALLBACK = [
-  ["https://images.squarespace-cdn.com/content/v1/63e53dcaa585b84a4f0350c1/5e90e909-d280-456d-8df1-97b9dd16c191/McGolrickEarthDay2023_PhotosbyJodieLove-45.jpg?format=750w", "Earth Day on the lawn"],
-  ["https://images.squarespace-cdn.com/content/v1/63e53dcaa585b84a4f0350c1/12bd3eab-9e56-48f7-a872-512284ecd90c/McGolrickEarthDay2023_PhotosbyJodieLove-12.jpg?format=750w", "Bird Club looking up"],
-  ["https://images.squarespace-cdn.com/content/v1/63e53dcaa585b84a4f0350c1/cd7f6f4b-7e4e-4ec9-9a3e-12f9a663a1c1/McGolrickSpring2023-4.jpg?format=750w", "Spring daffodils"],
-  ["https://images.squarespace-cdn.com/content/v1/63e53dcaa585b84a4f0350c1/1677101269476-IUCOAB5UC7AFJNO74998/111322FallFest_JodieLove-36.jpg?format=750w", "Fall Fest clean up"],
-  ["https://images.squarespace-cdn.com/content/v1/63e53dcaa585b84a4f0350c1/76603162-bc06-493d-b8fa-c649eb366cb0/PleinAir050424_PhotosJodieLove-21.jpg?format=750w", "Art Club at the memorial"],
-  ["https://images.squarespace-cdn.com/content/v1/63e53dcaa585b84a4f0350c1/d05a232d-51aa-4427-b7c7-0eeca536b747/DSC03492.jpg?format=750w", "Planting the beds"],
+  ["images/photos/earth-day-2023.webp", "Earth Day on the lawn"],
+  ["images/photos/bird-club.webp", "Bird Club looking up"],
+  ["images/photos/spring-daffodils.webp", "Spring daffodils"],
+  ["images/photos/fall-fest-cleanup.webp", "Fall Fest clean up"],
+  ["images/photos/art-club-plein-air.webp", "Art Club at the memorial"],
+  ["images/photos/planting.webp", "Planting the beds"],
 ];
 
 async function renderInstagram() {
