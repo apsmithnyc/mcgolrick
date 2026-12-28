@@ -488,6 +488,43 @@ async function renderInstagram() {
 }
 
 /* ---------------------------------------------------------
+   Homepage nature teaser (live from iNaturalist + NYC Open Data)
+   --------------------------------------------------------- */
+async function renderNatureTeaser() {
+  const grid = document.querySelector("[data-teaser-sightings]");
+  if (!grid) return;
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  try {
+    const [obs, species] = await Promise.all([
+      fetch("https://api.inaturalist.org/v1/observations?project_id=mcgolrick-park&photos=true&per_page=6&order_by=observed_on&order=desc").then((r) => r.json()),
+      fetch("https://api.inaturalist.org/v1/observations/species_counts?project_id=mcgolrick-park&per_page=1").then((r) => r.json()),
+    ]);
+    document.querySelectorAll("[data-teaser-species]").forEach((el) => (el.textContent = fmt(species.total_results)));
+    grid.innerHTML = obs.results
+      .filter((o) => o.photos && o.photos.length)
+      .map((o) => {
+        const t = o.taxon || {};
+        const raw = t.preferred_common_name || t.name || "Unknown";
+        const name = raw.charAt(0).toUpperCase() + raw.slice(1);
+        return `<a class="sighting" href="https://www.inaturalist.org/observations/${o.id}" target="_blank" rel="noopener" title="${esc(o.photos[0].attribution)}">
+          <img src="${esc(o.photos[0].url.replace("/square.", "/medium."))}" alt="${esc(name)}" loading="lazy">
+          <span class="sighting-label"><strong>${esc(name)}</strong></span>
+        </a>`;
+      })
+      .join("");
+  } catch (err) {
+    console.warn("[McGolrick] iNaturalist teaser unavailable", err);
+    grid.innerHTML = "";
+    grid.style.display = "none";
+  }
+  try {
+    const where = "within_box(location,40.7262,-73.9462,40.7228,-73.9405) AND tpstructure='Full'";
+    const r = await fetch(`https://data.cityofnewyork.us/resource/hn5i-inap.json?${new URLSearchParams({ $select: "count(*) as n", $where: where })}`).then((x) => x.json());
+    if (r[0] && r[0].n) document.querySelectorAll("[data-teaser-trees]").forEach((el) => (el.textContent = fmt(r[0].n)));
+  } catch { /* keep the static fallback */ }
+}
+
+/* ---------------------------------------------------------
    Small bits
    --------------------------------------------------------- */
 function wireCopyButtons() {
@@ -527,3 +564,4 @@ renderNextChips();
 renderEventsPage();
 renderNextCleanup();
 renderInstagram();
+renderNatureTeaser();
