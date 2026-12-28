@@ -62,6 +62,8 @@ The 6 latest posts then show on the homepage and update automatically. Until a f
 
 ## Volunteer sign-in & impact counters (one time, about 15 minutes)
 
+**Already set up (Dec 2026):** form *FoMP Volunteer sign-in* and sheet *FoMP Volunteer sign-in (Responses)* in Andy's Google Drive. The steps below are for reference or for rebuilding it.
+
 Volunteers scan a QR poster, fill a short Google Form, and the site shows running totals (hours, bags of litter, etc.). Only a **Totals** tab is published, so names and emails stay private.
 
 1. **Make the form.** Signed in as the Friends of McGolrick Google account, go to forms.google.com → Blank form. Title: *Friends of McGolrick Park: Volunteer sign-in*. Add these questions **in this order**:
@@ -80,7 +82,7 @@ Volunteers scan a QR poster, fill a short Google Form, and the site shows runnin
    | 1 | Volunteer sign-ins | `=COUNTA('Form Responses 1'!A2:A)` |
    | 2 | Volunteer hours | `=SUM('Form Responses 1'!E2:E)` |
    | 3 | Bags of litter | `=SUM('Form Responses 1'!F2:F)` |
-   | 4 | Neighbors who pitched in | `=IFERROR(COUNTUNIQUE(FILTER(LOWER(TRIM('Form Responses 1'!B2:B)),'Form Responses 1'!B2:B<>"")),0)` |
+   | 4 | Neighbors who pitched in | `=IFERROR(ROWS(UNIQUE(FILTER(LOWER(TRIM('Form Responses 1'!B2:B)),'Form Responses 1'!B2:B<>""))),0)` |
 
    The site shows up to four rows, using column A as the label. To include work from before the form existed, add it in: e.g. `=SUM('Form Responses 1'!E2:E)+350`.
 4. **Publish only the Totals tab.** File → Share → **Publish to web** → in the first dropdown pick **Totals** (not "Entire document"), in the second pick **Comma-separated values (.csv)** → Publish → copy the link.
