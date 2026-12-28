@@ -29,6 +29,12 @@ const CONFIG = {
   instagramHandle: "mcgolrickpark",
   instagramFeedUrl: "",
   historyUrl: "history.html",
+
+  // Volunteer sign-in (README → "Volunteer sign-in & impact counters")
+  // volunteerFormUrl: the Google Form volunteers fill in (the QR poster points to signin.html, which forwards here)
+  // impactCsvUrl: the published-to-web CSV link of ONLY the "Totals" tab (never the responses tab)
+  volunteerFormUrl: "",
+  impactCsvUrl: "",
   mapUrl:
     "https://www.google.com/maps/place/Msgr.+McGolrick+Park/@40.7244763,-73.9455384,17z/data=!3m1!4b1!4m5!3m4!1s0x89c2594ec9f8eca9:0x502c61b7a733459e!8m2!3d40.7244763!4d-73.9433497",
 };
@@ -569,6 +575,42 @@ async function renderNatureTeaser() {
 }
 
 /* ---------------------------------------------------------
+   Volunteer impact counters (from the Sheet's published "Totals" tab)
+   CSV rows: label,value  e.g. "Volunteer hours,1240"
+   Hidden entirely until impactCsvUrl is set, so no placeholder numbers ever show.
+   --------------------------------------------------------- */
+function parseTotalsCsv(text) {
+  return text
+    .split(/\r?\n/)
+    .map((line) => {
+      const cells = line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)?.map((c) => c.replace(/,$/, "").replace(/^"|"$/g, "").replace(/""/g, '"').trim()) || [];
+      return { label: cells[0], value: (cells[1] || "").replace(/[^0-9.]/g, "") };
+    })
+    .filter((r) => r.label && r.value !== "" && !isNaN(Number(r.value)));
+}
+
+async function renderImpact() {
+  const blocks = document.querySelectorAll("[data-impact]");
+  if (!blocks.length) return;
+  if (!CONFIG.impactCsvUrl) return blocks.forEach((b) => (b.hidden = true));
+  try {
+    const res = await fetch(CONFIG.impactCsvUrl, { cache: "no-store" });
+    if (!res.ok) throw new Error(`Totals CSV ${res.status}`);
+    const rows = parseTotalsCsv(await res.text()).slice(0, 4);
+    if (!rows.length) throw new Error("Totals CSV had no label,value rows");
+    blocks.forEach((b) => {
+      b.querySelector("[data-impact-stats]").innerHTML = rows
+        .map((r) => `<div><strong>${Number(r.value).toLocaleString("en-US", { maximumFractionDigits: 0 })}</strong><span>${esc(r.label)}</span></div>`)
+        .join("");
+      b.hidden = false;
+    });
+  } catch (err) {
+    console.warn("[McGolrick] Impact totals unavailable", err);
+    blocks.forEach((b) => (b.hidden = true));
+  }
+}
+
+/* ---------------------------------------------------------
    Small bits
    --------------------------------------------------------- */
 function wireCopyButtons() {
@@ -609,3 +651,4 @@ renderEventsPage();
 renderNextCleanup();
 renderInstagram();
 renderNatureTeaser();
+renderImpact();

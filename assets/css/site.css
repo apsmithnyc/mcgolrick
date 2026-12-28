@@ -807,6 +807,13 @@ figure.history-print { margin: 0; }
   .care-list li { grid-template-columns: 1fr 30% auto; }
 }
 
+/* ---------- Volunteer impact + sign-in ---------- */
+.impact { margin: 18px 0 24px; padding: 16px 20px; background: var(--leaf-soft); border: 1px solid rgba(74, 127, 44, .2); border-radius: var(--radius); }
+.impact[hidden] { display: none; }
+.impact-title { font-weight: 700; color: var(--grass-700); margin: 0 0 4px; font-size: .95rem; }
+.impact .stat-row { border-top: 0; padding-top: 0; margin: 0; }
+.signin-note { font-size: .88rem; margin: 8px 0 0 !important; color: var(--ink-soft); }
+
 /* ---------- Homepage nature teaser ---------- */
 .nature-teaser { background: var(--leaf-soft); border-top: 1px solid rgba(74, 127, 44, .18); border-bottom: 1px solid rgba(74, 127, 44, .18); }
 .nature-teaser-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; }

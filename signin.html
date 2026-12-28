@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volunteer sign-in · Friends of McGolrick Park</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..800,0..100,0..1;1,9..144,500..800,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="signin">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap" style="max-width:640px;text-align:center">
+        <h1>Thanks for volunteering!</h1>
+        <p class="lede" data-signin-msg>Taking you to the sign-in form…</p>
+        <p><a class="btn btn-donate btn-lg" data-signin-link href="index.html#volunteer" hidden>Open the sign-in form</a></p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/site.js"></script>
+  <script>
+    // The QR poster points here, so the form can change without reprinting posters.
+    (function () {
+      const link = document.querySelector("[data-signin-link]");
+      const msg = document.querySelector("[data-signin-msg]");
+      if (CONFIG.volunteerFormUrl) {
+        link.href = CONFIG.volunteerFormUrl;
+        link.hidden = false;
+        location.replace(CONFIG.volunteerFormUrl);
+      } else {
+        msg.textContent = "Online sign-in isn't set up yet. Please sign the paper sheet with an organizer today.";
+      }
+    })();
+  </script>
+</body>
+</html>

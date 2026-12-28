@@ -10,6 +10,8 @@ mcgolrick-nature-walks.html  so links like mcgolrick.org/mcgolrick-bird-club kee
 mcgolrick-art-club.html
 meditation.html
 faqs.html
+signin.html                 QR target: forwards to the volunteer Google Form
+signin-poster.html          Printable QR sign-in poster
 park-care.html              Live 311 reports in and around the park (assets/js/park-care.js)
 nature.html                 Wildlife & trees: live iNaturalist sightings + NYC Parks tree map (assets/js/nature.js)
 history.html                Park history
@@ -57,6 +59,35 @@ Instagram doesn't let a plain website pull posts directly, so the homepage uses 
 3. Paste it into `instagramFeedUrl: ""` near the top of `assets/js/site.js`.
 
 The 6 latest posts then show on the homepage and update automatically. Until a feed is set up, that section shows six park photos linking to the Instagram profile.
+
+## Volunteer sign-in & impact counters (one time, about 15 minutes)
+
+Volunteers scan a QR poster, fill a short Google Form, and the site shows running totals (hours, bags of litter, etc.). Only a **Totals** tab is published, so names and emails stay private.
+
+1. **Make the form.** Signed in as the Friends of McGolrick Google account, go to forms.google.com → Blank form. Title: *Friends of McGolrick Park: Volunteer sign-in*. Add these questions **in this order**:
+   1. Name (short answer, required)
+   2. Email (short answer, optional; "for volunteer updates")
+   3. What are you here for? (dropdown: Monthly clean up · Garden workday · Bird Club · Nature walk · Other event; required)
+   4. Hours volunteered today (short answer, required; Response validation → Number → Greater than or equal to 0)
+   5. Bags of litter you filled (short answer, optional; Number validation)
+   6. Anything to share? (paragraph, optional)
+   7. Keep me posted about volunteer days (checkbox, optional)
+2. **Connect a Sheet.** In the form's **Responses** tab → **Link to Sheets** → *Create a new spreadsheet*. Columns will be: A Timestamp · B Name · C Email · D Event · E Hours · F Bags · G Notes · H Keep posted.
+3. **Add a Totals tab** to that spreadsheet (the + at the bottom; name it `Totals`) and paste:
+
+   | | A | B |
+   |---|---|---|
+   | 1 | Volunteer sign-ins | `=COUNTA('Form Responses 1'!A2:A)` |
+   | 2 | Volunteer hours | `=SUM('Form Responses 1'!E2:E)` |
+   | 3 | Bags of litter | `=SUM('Form Responses 1'!F2:F)` |
+   | 4 | Neighbors who pitched in | `=IFERROR(COUNTUNIQUE(FILTER(LOWER(TRIM('Form Responses 1'!B2:B)),'Form Responses 1'!B2:B<>"")),0)` |
+
+   The site shows up to four rows, using column A as the label. To include work from before the form existed, add it in: e.g. `=SUM('Form Responses 1'!E2:E)+350`.
+4. **Publish only the Totals tab.** File → Share → **Publish to web** → in the first dropdown pick **Totals** (not "Entire document"), in the second pick **Comma-separated values (.csv)** → Publish → copy the link.
+5. **Connect the site.** Paste the form's link (Send → link icon) into `volunteerFormUrl` and the CSV link into `impactCsvUrl` near the top of `assets/js/site.js`.
+6. **Print the poster.** Open `/signin-poster.html` on the site and click **Print poster**. Its QR code points to `/signin.html`, which forwards to the form, so if you ever replace the form you only update `volunteerFormUrl`, not the posters.
+
+Until `impactCsvUrl` is set the counters stay hidden (no placeholder numbers), and `/signin.html` asks people to use the paper sheet.
 
 ## Deploying to GitHub Pages
 
