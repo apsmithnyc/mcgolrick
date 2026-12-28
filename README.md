@@ -85,7 +85,7 @@ Volunteers scan a QR poster, fill a short Google Form, and the site shows runnin
    | 4 | Neighbors who pitched in | `=IFERROR(ROWS(UNIQUE(FILTER(LOWER(TRIM('Form Responses 1'!B2:B)),'Form Responses 1'!B2:B<>""))),0)` |
 
    The site shows up to four rows, using column A as the label. To include work from before the form existed, add it in: e.g. `=SUM('Form Responses 1'!E2:E)+350`.
-4. **Publish only the Totals tab.** File → Share → **Publish to web** → in the first dropdown pick **Totals** (not "Entire document"), in the second pick **Comma-separated values (.csv)** → Publish → copy the link.
+4. **Publish only the Totals tab.** (If you ever publish by accident with "Entire document", open Publish to web → *Published content & settings* → untick Entire document, tick only Totals.) File → Share → **Publish to web** → in the first dropdown pick **Totals** (not "Entire document"), in the second pick **Comma-separated values (.csv)** → Publish → copy the link.
 5. **Connect the site.** Paste the form's link (Send → link icon) into `volunteerFormUrl` and the CSV link into `impactCsvUrl` near the top of `assets/js/site.js`.
 6. **Print the poster.** Open `/signin-poster.html` on the site and click **Print poster**. Its QR code points to `/signin.html`, which forwards to the form, so if you ever replace the form you only update `volunteerFormUrl`, not the posters.
 

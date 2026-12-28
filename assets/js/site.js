@@ -34,7 +34,7 @@ const CONFIG = {
   // volunteerFormUrl: the Google Form volunteers fill in (the QR poster points to signin.html, which forwards here)
   // impactCsvUrl: the published-to-web CSV link of ONLY the "Totals" tab (never the responses tab)
   volunteerFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScF-_ySI7SO7HkaP9SvpjY2V30Y4wmVa0D29mxGCVJHR1mpNA/viewform",
-  impactCsvUrl: "",
+  impactCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRc5kalZU8WtvaMT9q58JSzgRdykthc5v59AWZDbqJTN8tLnalfSUq7RXauhiUdpmw-jFFaldr1I1hD/pub?gid=1926716028&single=true&output=csv",
   mapUrl:
     "https://www.google.com/maps/place/Msgr.+McGolrick+Park/@40.7244763,-73.9455384,17z/data=!3m1!4b1!4m5!3m4!1s0x89c2594ec9f8eca9:0x502c61b7a733459e!8m2!3d40.7244763!4d-73.9433497",
 };
