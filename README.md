@@ -69,7 +69,7 @@ Volunteers scan a QR poster, fill a short Google Form, and the site shows runnin
 1. **Make the form.** Signed in as the Friends of McGolrick Google account, go to forms.google.com → Blank form. Title: *Friends of McGolrick Park: Volunteer sign-in*. Add these questions **in this order**:
    1. Name (short answer, required)
    2. Email (short answer, optional; "for volunteer updates")
-   3. What are you here for? (dropdown: Monthly clean up · Garden workday · Bird Club · Nature walk · Other event; required)
+   3. What are you here for? (multiple choice: Monthly clean up · Garden workday · Bird Club · Nature walk · Admin work · plus **add "Other"** for a fill-in answer; required)
    4. Hours volunteered today (short answer, required; Response validation → Number → Greater than or equal to 0)
    5. Bags of litter you filled (short answer, optional; Number validation)
    6. Anything to share? (paragraph, optional)
