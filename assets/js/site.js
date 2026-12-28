@@ -598,6 +598,8 @@ async function renderImpact() {
     if (!res.ok) throw new Error(`Totals CSV ${res.status}`);
     const rows = parseTotalsCsv(await res.text()).slice(0, 4);
     if (!rows.length) throw new Error("Totals CSV had no label,value rows");
+    // Don't show a row of zeros before the first sign-in comes in
+    if (rows.every((r) => Number(r.value) === 0)) return blocks.forEach((b) => (b.hidden = true));
     blocks.forEach((b) => {
       b.querySelector("[data-impact-stats]").innerHTML = rows
         .map((r) => `<div><strong>${Number(r.value).toLocaleString("en-US", { maximumFractionDigits: 0 })}</strong><span>${esc(r.label)}</span></div>`)
