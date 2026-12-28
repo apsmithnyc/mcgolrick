@@ -821,6 +821,7 @@ figure.history-print { margin: 0; }
 .signin-cta strong { display: block; color: var(--ink); }
 .signin-cta span { font-size: .92rem; color: var(--ink-soft); }
 .site-footer .footer-note a { font-size: .85rem; opacity: .75; }
+.volunteer-media .signin-cta { margin: 40px 0 0; }
 
 /* ---------- Homepage nature teaser ---------- */
 .nature-teaser { background: var(--leaf-soft); border-top: 1px solid rgba(74, 127, 44, .18); border-bottom: 1px solid rgba(74, 127, 44, .18); }
