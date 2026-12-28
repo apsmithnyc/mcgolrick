@@ -117,8 +117,16 @@ function renderHeader() {
           <a href="index.html#volunteer"><span class="dot" style="background:var(--marigold)"></span>Monthly Clean Ups</a>
         </div>
       </details>
-      <a href="nature.html"${cur("nature")}>Nature</a>
-      <a href="history.html"${cur("history")}>History</a>
+      <details class="nav-drop">
+        <summary>The Park</summary>
+        <div class="nav-drop-menu">
+          <a href="nature.html"${cur("nature")}><span class="dot" style="background:var(--leaf)"></span>Nature &amp; wildlife</a>
+          <a href="nature.html#trees"><span class="dot" style="background:var(--grass-500)"></span>Trees</a>
+          <a href="park-care.html"${cur("care")}><span class="dot" style="background:var(--marigold)"></span>Park care &amp; 311</a>
+          <a href="history.html"${cur("history")}><span class="dot" style="background:var(--path-dark)"></span>History</a>
+          <a href="index.html#visit"><span class="dot" style="background:var(--sky)"></span>Visit</a>
+        </div>
+      </details>
       <a href="faqs.html"${cur("faqs")}>FAQs</a>
       <a href="index.html#subscribe">Subscribe</a>
       <a href="index.html#volunteer" class="nav-volunteer">Volunteer!</a>
@@ -135,26 +143,30 @@ function renderHeader() {
     const open = document.body.classList.toggle("nav-open");
     toggle.setAttribute("aria-expanded", String(open));
   });
-  // On phones the Programs list is always expanded; on desktop it's a dropdown.
+  // On phones the dropdown lists are always expanded; on desktop they're dropdowns.
   const mobile = window.matchMedia("(max-width: 1020px)");
-  const drop = document.querySelector(".nav-drop");
-  const syncDrop = () => (mobile.matches ? drop.setAttribute("open", "") : drop.removeAttribute("open"));
+  const drops = [...document.querySelectorAll(".nav-drop")];
+  const syncDrop = () => drops.forEach((d) => (mobile.matches ? d.setAttribute("open", "") : d.removeAttribute("open")));
   syncDrop();
   mobile.addEventListener("change", syncDrop);
-  drop.querySelector("summary").addEventListener("click", (e) => {
-    if (mobile.matches) e.preventDefault();
+  drops.forEach((d) => {
+    const summary = d.querySelector("summary");
+    summary.addEventListener("click", (e) => {
+      if (mobile.matches) return e.preventDefault();
+      drops.forEach((o) => o !== d && o.removeAttribute("open")); // one open at a time
+    });
   });
 
   document.querySelectorAll(".main-nav a").forEach((a) =>
     a.addEventListener("click", () => {
       document.body.classList.remove("nav-open");
       toggle.setAttribute("aria-expanded", "false");
-      if (!mobile.matches) drop.removeAttribute("open");
+      if (!mobile.matches) drops.forEach((d) => d.removeAttribute("open"));
     })
   );
-  // Close the Programs dropdown when clicking elsewhere (desktop)
+  // Close dropdowns when clicking elsewhere (desktop)
   document.addEventListener("click", (e) => {
-    if (!mobile.matches && drop.open && !drop.contains(e.target)) drop.removeAttribute("open");
+    if (!mobile.matches) drops.forEach((d) => d.open && !d.contains(e.target) && d.removeAttribute("open"));
   });
 }
 
@@ -182,6 +194,7 @@ function renderFooter() {
           <li><a href="index.html#volunteer">Volunteer</a></li>
           <li><a href="index.html#subscribe">Newsletter</a></li>
           <li><a href="nature.html">Nature &amp; trees</a></li>
+          <li><a href="park-care.html">Park care &amp; 311 reports</a></li>
           <li><a href="${CONFIG.historyUrl}">Park history</a></li>
           <li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li>
         </ul>
@@ -255,8 +268,30 @@ async function loadEvents() {
   ).filter((ev) => ev.end > now);
 }
 
+/* RSVP links: put a Luma / Eventbrite / Google Form (etc.) link in the Google Calendar
+   event's description, or any link right after the word "RSVP", and the site shows an RSVP button. */
+const RSVP_HOSTS = /(^|\.)(lu\.ma|luma\.com|eventbrite\.[a-z.]+|forms\.gle|signupgenius\.com|partiful\.com|mobilize\.us|evite\.com)$/i;
+function findRsvpUrl(description) {
+  if (!description) return "";
+  const doc = new DOMParser().parseFromString(description, "text/html");
+  const text = doc.body.textContent || "";
+  const urls = [
+    ...[...doc.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
+    ...(text.match(/https?:\/\/[^\s<>"']+/g) || []),
+  ].filter((u) => /^https?:\/\//i.test(u || ""));
+  const afterRsvp = text.match(/rsvp[^a-z0-9]{0,12}(https?:\/\/[^\s<>"']+)/i);
+  if (afterRsvp) return afterRsvp[1];
+  return urls.find((u) => {
+    try {
+      const url = new URL(u);
+      return RSVP_HOSTS.test(url.hostname) || (/docs\.google\.com$/i.test(url.hostname) && url.pathname.startsWith("/forms"));
+    } catch { return false; }
+  }) || "";
+}
+
 function normalize(ev) {
   ev.kind = KINDS.find((k) => k.match.test(ev.title)) || DEFAULT_KIND;
+  ev.rsvpUrl = findRsvpUrl(ev.description);
   ev.descText = cleanDescription(ev.description);
   ev.featured = !/#hide\b/i.test(ev.description) && (!ev.recurring || /#featured\b/i.test(ev.description));
   ev.location = ev.location || DEFAULT_LOCATION;
@@ -267,7 +302,12 @@ function normalize(ev) {
 function cleanDescription(html) {
   if (!html) return "";
   const text = new DOMParser().parseFromString(html, "text/html").body.textContent || "";
-  return text.replace(/#(featured|hide)\b/gi, "").replace(/\s+/g, " ").trim();
+  return text
+    .replace(/#(featured|hide)\b/gi, "")
+    .replace(/rsvp[^a-z0-9]{0,12}https?:\/\/\S+/gi, "")
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function googleTemplateUrl(ev) {
@@ -343,17 +383,18 @@ async function renderWhatsNew() {
       const cd = i === 0 ? countdown(ev.start) : "";
       const desc = ev.descText || ev.kind.blurb;
       return `
-      <a class="news-card${i === 0 ? " is-next" : ""}" href="${ev.kind.url}">
+      <div class="news-card${i === 0 ? " is-next" : ""}">
         ${i === 0 ? `<span class="pill">Next up${cd ? ` · ${cd}` : ""}</span>` : `<span class="pill soft">${esc(ev.kind.label)}</span>`}
         <div class="news-when">
           ${dateBadge(ev.start)}
           <div>
-            <h3>${esc(ev.title)}</h3>
+            <h3><a class="card-link" href="${ev.kind.url}">${esc(ev.title)}</a></h3>
             <div class="news-meta">${fmtTimeRange(ev)} · ${esc(ev.location)}</div>
           </div>
         </div>
         ${desc ? `<p class="news-desc">${esc(desc.length > 170 ? desc.slice(0, 167) + "…" : desc)}</p>` : ""}
-      </a>`;
+        ${ev.rsvpUrl ? `<a class="btn btn-donate btn-sm rsvp-btn" href="${esc(ev.rsvpUrl)}" target="_blank" rel="noopener">RSVP</a>` : ""}
+      </div>`;
     })
     .join("");
 }
@@ -367,7 +408,10 @@ function eventRow(ev) {
       <p class="news-meta"><span class="event-kind" style="background:${ev.kind.color}"></span>${fmtLongDate(ev.start)} · ${fmtTimeRange(ev)} · ${esc(ev.location)}</p>
       ${ev.descText ? `<p class="news-desc" style="margin-top:4px">${esc(ev.descText.length > 200 ? ev.descText.slice(0, 197) + "…" : ev.descText)}</p>` : ""}
     </div>
-    <a class="event-add" href="${ev.addUrl}" target="_blank" rel="noopener" aria-label="Add ${esc(ev.title)} to Google Calendar">+ Calendar</a>
+    <div class="event-actions">
+      ${ev.rsvpUrl ? `<a class="btn btn-donate btn-sm rsvp-btn" href="${esc(ev.rsvpUrl)}" target="_blank" rel="noopener" aria-label="RSVP for ${esc(ev.title)}">RSVP</a>` : ""}
+      <a class="event-add" href="${ev.addUrl}" target="_blank" rel="noopener" aria-label="Add ${esc(ev.title)} to Google Calendar">+ Calendar</a>
+    </div>
   </li>`;
 }
 

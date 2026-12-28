@@ -10,6 +10,7 @@ mcgolrick-nature-walks.html  so links like mcgolrick.org/mcgolrick-bird-club kee
 mcgolrick-art-club.html
 meditation.html
 faqs.html
+park-care.html              Live 311 reports in and around the park (assets/js/park-care.js)
 nature.html                 Wildlife & trees: live iNaturalist sightings + NYC Parks tree map (assets/js/nature.js)
 history.html                Park history
 make-a-donation.html        Redirects to the homepage #donate section (old URL)
@@ -29,6 +30,7 @@ images/park-illustration.webp
 - To feature a repeating event, put `#featured` in its description. To keep an event out of What's new, put `#hide` in its description.
 - The event *title* decides its color, link, and program page: anything with "Bird" goes to Bird Club, "Clean" goes to Clean Ups, "Walk" goes to Nature Walks, "Art"/"Plein" goes to Art Club, and "Meditation" goes to Meditation. You can edit these rules in the `KINDS` list in `assets/js/site.js`.
 - Text in an event's description shows on the site, so write it for the public.
+- **RSVPs:** make the event in Luma, Eventbrite or a Google Form, then paste its link in the Google Calendar event's description, e.g. `RSVP: https://lu.ma/...`. The site shows an **RSVP** button on that event (homepage, Events page, program pages). Luma/Eventbrite handle sign-ups, QR check-in, reminders and messaging attendees if an event is rained out.
 
 **Change the nav, footer, email, or donate link:** edit the top of `assets/js/site.js`. The header and footer are defined once there and appear on every page.
 

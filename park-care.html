@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Park care · Friends of McGolrick Park</title>
+  <meta name="description" content="What neighbors are reporting to 311 in and around McGolrick Park, updated live, and how you can help keep the park clean, safe and green.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..800,0..100,0..1;1,9..144,500..800,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="care">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap page-hero-grid">
+        <div>
+          <h1>Park care</h1>
+          <p class="lede">Keeping McGolrick clean, safe and green takes neighbors, NYC Parks staff, and a lot of 311 calls. Here's what's being reported in and around the park, updated live, and how you can help.</p>
+          <div class="stat-row">
+            <div><strong data-care-total>—</strong><span>311 reports in the past 12 months</span></div>
+            <div><strong data-care-open>—</strong><span>still open</span></div>
+          </div>
+          <div class="hero-actions" style="margin-top:22px">
+            <a class="btn btn-donate" href="https://portal.311.nyc.gov/article/?kanumber=KA-01060" target="_blank" rel="noopener">Report an issue to 311</a>
+            <a class="btn btn-ghost" href="index.html#volunteer">Join a clean up</a>
+          </div>
+        </div>
+        <div class="page-hero-photo">
+          <img src="images/photos/fall-fest-cleanup.webp" alt="A dad and toddler picking up leaves and litter together" style="object-position:50% 12%">
+        </div>
+      </div>
+    </section>
+
+    <section class="section chapter-alt" aria-labelledby="reports-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="reports-title">What neighbors are reporting</h2>
+          <p>The most common reports lately are about <span data-care-top>the park</span>. These are 311 reports to NYC Parks in and around McGolrick, plus litter, dumping and graffiti reports on the bordering blocks.</p>
+        </div>
+
+        <div class="care-grid">
+          <div>
+            <h3>By type, past 12 months</h3>
+            <ul class="care-list" data-care-categories>
+              <li class="skeleton" style="height:34px;border-radius:8px"></li>
+              <li class="skeleton" style="height:34px;border-radius:8px"></li>
+              <li class="skeleton" style="height:34px;border-radius:8px"></li>
+            </ul>
+          </div>
+          <div class="care-chart">
+            <h3>Reports by month</h3>
+            <div class="months" data-care-months role="list"></div>
+            <details class="table-view">
+              <summary>View as table</summary>
+              <table data-care-month-table></table>
+            </details>
+          </div>
+        </div>
+
+        <div class="care-recent">
+          <h3>Most recent reports</h3>
+          <ul class="recent-list" data-care-recent></ul>
+          <p class="data-note">From <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9" target="_blank" rel="noopener">NYC Open Data's 311 Service Requests</a>, refreshed daily by the city. Counts include the park and the blocks around it. Street addresses aren't shown.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="help-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="help-title">How you can help</h2>
+          <p>Every report helps NYC Parks see what McGolrick needs, and every pair of hands at a clean up makes a difference.</p>
+        </div>
+        <ul class="link-cards three">
+          <li><a href="https://portal.311.nyc.gov/article/?kanumber=KA-01060" target="_blank" rel="noopener">
+            <span class="lc-icon" style="background:#fdeccb">📣</span>
+            <span><strong>Report it to 311</strong><small>Broken benches, overflowing trash, damaged trees, off-leash dogs: call 311 or report online. Add a photo if you can.</small></span>
+          </a></li>
+          <li><a href="events.html">
+            <span class="lc-icon" style="background:var(--leaf-soft)">🧤</span>
+            <span><strong>Join a monthly clean up</strong><small>Pickers and gloves provided, all ages welcome. See the next date on our calendar.</small></span>
+          </a></li>
+          <li><a href="https://www.gofundme.com/f/help-keep-mcgolrick-park-clean" target="_blank" rel="noopener">
+            <span class="lc-icon" style="background:var(--blossom-soft)">🍕</span>
+            <span><strong>Support the Pizza Bin</strong><small>Help fund our pizza box recycling bin and keep boxes out of the park's trash cans.</small></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/park-care.js"></script>
+</body>
+</html>
