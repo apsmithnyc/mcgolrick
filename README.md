@@ -10,6 +10,8 @@ mcgolrick-nature-walks.html  so links like mcgolrick.org/mcgolrick-bird-club kee
 mcgolrick-art-club.html
 meditation.html
 faqs.html
+nature.html                 Wildlife & trees: live iNaturalist sightings + NYC Parks tree map (assets/js/nature.js)
+history.html                Park history
 make-a-donation.html        Redirects to the homepage #donate section (old URL)
 newsletter.html             Redirects to #subscribe (old URL)
 events-1.html               Redirects to events.html (old URL)

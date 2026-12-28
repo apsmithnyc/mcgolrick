@@ -117,6 +117,7 @@ function renderHeader() {
           <a href="index.html#volunteer"><span class="dot" style="background:var(--marigold)"></span>Monthly Clean Ups</a>
         </div>
       </details>
+      <a href="nature.html"${cur("nature")}>Nature</a>
       <a href="history.html"${cur("history")}>History</a>
       <a href="faqs.html"${cur("faqs")}>FAQs</a>
       <a href="index.html#subscribe">Subscribe</a>
@@ -180,6 +181,7 @@ function renderFooter() {
           <li><a href="events.html">Events calendar</a></li>
           <li><a href="index.html#volunteer">Volunteer</a></li>
           <li><a href="index.html#subscribe">Newsletter</a></li>
+          <li><a href="nature.html">Nature &amp; trees</a></li>
           <li><a href="${CONFIG.historyUrl}">Park history</a></li>
           <li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li>
         </ul>

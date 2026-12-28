@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nature · Friends of McGolrick Park</title>
+  <meta name="description" content="Birds, wildlife and trees of McGolrick Park: live iNaturalist sightings, eBird checklists, City Nature Challenge, and a map of every tree in and around the park.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..800,0..100,0..1;1,9..144,500..800,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="nature">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap page-hero-grid">
+        <div>
+          <h1>Nature in McGolrick Park</h1>
+          <p class="lede">Ten acres of London planes and pin oaks, a patch of “magic bushes,” and hundreds of species recorded by neighbors. Here's what lives in the park, and how you can help track it.</p>
+          <div class="stat-row">
+            <div><strong data-stat-species>370</strong><span>species recorded</span></div>
+            <div><strong data-stat-obs>1,278</strong><span>iNaturalist sightings</span></div>
+            <div><strong data-stat-trees>600+</strong><span>trees in and around the park</span></div>
+          </div>
+        </div>
+        <div class="page-hero-photo">
+          <img src="images/photos/local-nature-lab.webp" alt="A walk leader holding up a field guide for a group of neighbors">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WILDLIFE ============ -->
+    <section class="section chapter-alt" id="wildlife" aria-labelledby="wildlife-title">
+      <div class="wrap">
+        <div class="section-head split">
+          <div>
+            <h2 id="wildlife-title">Recently spotted</h2>
+            <p>The latest sightings from neighbors on iNaturalist, updated live. Tap one to see it up close.</p>
+          </div>
+          <a class="btn btn-ghost" href="https://www.inaturalist.org/projects/mcgolrick-park" target="_blank" rel="noopener">Add your sightings ↗</a>
+        </div>
+
+        <div class="sightings" data-inat-recent>
+          <div class="sighting skeleton"></div><div class="sighting skeleton"></div><div class="sighting skeleton"></div>
+          <div class="sighting skeleton"></div><div class="sighting skeleton"></div><div class="sighting skeleton"></div>
+        </div>
+
+        <div class="nature-split">
+          <div>
+            <h3>Most observed in the park</h3>
+            <ol class="species-list" data-inat-top></ol>
+            <p class="data-note"><span data-stat-observers>Dozens of</span> neighbors have contributed observations. Photos © their observers via iNaturalist.</p>
+          </div>
+          <div>
+            <h3>Birding &amp; wildlife resources</h3>
+            <ul class="link-cards">
+              <li><a href="https://www.inaturalist.org/projects/mcgolrick-park" target="_blank" rel="noopener">
+                <span class="lc-icon" style="background:var(--leaf-soft)">🔍</span>
+                <span><strong>iNaturalist: McGolrick observations</strong><small>Every plant, bug, bird and fungus logged in the park. Snap a photo and add yours.</small></span>
+              </a></li>
+              <li><a href="https://ebird.org/hotspot/L2987624" target="_blank" rel="noopener">
+                <span class="lc-icon" style="background:var(--sky-soft)">🐦</span>
+                <span><strong>eBird: McGolrick hotspot</strong><small>Bird checklists and sightings from birders in the park, season by season.</small></span>
+              </a></li>
+              <li><a href="https://sites.google.com/view/magicbushes/home" target="_blank" rel="noopener">
+                <span class="lc-icon" style="background:var(--blossom-soft)">🌿</span>
+                <span><strong>Birds of the “Magic Bushes”</strong><small>A running list of birds spotted in the park's Magic Bushes area.</small></span>
+              </a></li>
+              <li><a href="https://www.inaturalist.org/projects/user/friendsofmcgolrick" target="_blank" rel="noopener">
+                <span class="lc-icon" style="background:#fdeccb">🏆</span>
+                <span><strong>Our City Nature Challenge projects</strong><small>Past McGolrick bioblitzes from the City Nature Challenge, on iNaturalist.</small></span>
+              </a></li>
+            </ul>
+            <p class="data-note">Want to go birding with neighbors? <a href="mcgolrick-bird-club.html">Join the Bird Club</a>, Saturdays at 9 am.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TREES ============ -->
+    <section class="section" id="trees" aria-labelledby="trees-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="trees-title">The trees of McGolrick</h2>
+          <p>The park's tall London planes are its signature, but <span data-stat-tree-species>dozens of</span> species grow in and around it. Each dot is a tree from the NYC Parks tree inventory. Tap one to see what it is.</p>
+        </div>
+
+        <div class="tree-layout">
+          <div id="tree-map" class="tree-map" role="img" aria-label="Map of trees in and around McGolrick Park, colored by species"></div>
+          <div>
+            <h3>Most common trees</h3>
+            <ul class="tree-list" data-tree-top></ul>
+            <p class="data-note">Counts include park trees and the street trees on the blocks bordering the park, from <a href="https://data.cityofnewyork.us/Environment/Forestry-Tree-Points/hn5i-inap/about_data" target="_blank" rel="noopener">NYC Open Data</a>. Dot size shows trunk width.</p>
+          </div>
+        </div>
+
+        <ul class="link-cards three">
+          <li><a href="https://www.nycgovparks.org/tree-map" target="_blank" rel="noopener">
+            <span class="lc-icon" style="background:var(--leaf-soft)">🗺️</span>
+            <span><strong>NYC Tree Map</strong><small>The official NYC Parks map of every tree it cares for, with species, size and care history.</small></span>
+          </a></li>
+          <li><a href="https://treemap.lincolnrestler.nyc/" target="_blank" rel="noopener">
+            <span class="lc-icon" style="background:#fdeccb">💧</span>
+            <span><strong>Council Member Restler's tree care map</strong><small>More on the street trees surrounding the park, from Council Member Lincoln Restler's office.</small></span>
+          </a></li>
+          <li><a href="files/McGolrick-Trees.pdf" target="_blank" rel="noopener">
+            <span class="lc-icon" style="background:var(--sky-soft)">🍃</span>
+            <span><strong>McGolrick Park Tree ID guide</strong><small>Our printable guide to identifying the park's trees on your next walk.</small></span>
+          </a></li>
+        </ul>
+        <p class="data-note" style="margin-top:18px">See a damaged or dangerous tree? <a href="https://portal.311.nyc.gov/article/?kanumber=KA-01060" target="_blank" rel="noopener">Report it to 311</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/site.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="assets/js/nature.js"></script>
+</body>
+</html>

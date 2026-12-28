@@ -683,6 +683,78 @@ figure.history-print { margin: 0; }
   .print-row, .print-row.four { grid-template-columns: 1fr 1fr; }
 }
 
+/* ---------- Nature page ---------- */
+.stat-row { display: flex; flex-wrap: wrap; gap: 14px 34px; margin: 22px 0 4px; padding-top: 18px; border-top: 1px solid var(--gold-line); }
+.stat-row div { display: flex; flex-direction: column; }
+.stat-row strong { font-family: var(--font-display); font-size: 2.1rem; font-weight: 560; color: var(--grass-700); line-height: 1.05; }
+.stat-row span { font-size: .88rem; color: var(--ink-soft); font-weight: 600; }
+
+.sightings { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.sighting {
+  position: relative; display: block; aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+  background: var(--path); text-decoration: none; color: #fff;
+}
+.sighting.skeleton { min-height: 0; }
+.sighting img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.sighting:hover img { transform: scale(1.05); }
+.sighting-label {
+  position: absolute; inset: auto 0 0 0; padding: 26px 10px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .72));
+  display: flex; flex-direction: column; line-height: 1.2;
+}
+.sighting-label strong { font-size: .86rem; }
+.sighting-label small { font-size: .7rem; opacity: .85; }
+@media (max-width: 900px) { .sightings { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 520px) { .sightings { grid-template-columns: repeat(2, 1fr); } }
+
+.nature-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); margin-top: clamp(40px, 5vw, 64px); }
+.nature-split h3, .tree-layout h3 { font-size: 1.3rem; margin-bottom: 14px; }
+@media (max-width: 860px) { .nature-split { grid-template-columns: 1fr; } }
+
+.species-list { list-style: none; margin: 0; padding: 0; counter-reset: sp; display: grid; gap: 6px; }
+.species-list a {
+  display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center;
+  padding: 6px 12px 6px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--cream);
+  text-decoration: none; color: var(--ink);
+}
+.species-list a:hover { border-color: var(--grass-500); background: var(--leaf-soft); color: var(--ink); }
+.species-list img, .species-list .no-img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--path); }
+.species-list strong { display: block; font-size: .95rem; }
+.species-list small { color: var(--ink-soft); font-size: .78rem; }
+.species-list .count { font-weight: 700; font-size: .9rem; color: var(--grass-700); }
+
+.link-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.link-cards.three { grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
+.link-cards a {
+  display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; height: 100%;
+  padding: 16px 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper);
+  text-decoration: none; color: var(--ink); transition: border-color .15s ease, box-shadow .15s ease;
+}
+.link-cards a:hover { border-color: var(--grass-500); box-shadow: var(--shadow-sm); color: var(--ink); }
+.link-cards strong { display: block; margin-bottom: 2px; }
+.link-cards strong::after { content: " ↗"; color: var(--grass-500); font-weight: 600; }
+.link-cards small { color: var(--ink-soft); font-size: .9rem; line-height: 1.45; display: block; }
+.lc-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; }
+@media (max-width: 860px) { .link-cards.three { grid-template-columns: 1fr; } }
+
+.data-note { font-size: .85rem; color: var(--ink-soft); margin-top: 14px; }
+
+.tree-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
+.tree-map {
+  height: 480px; border-radius: var(--radius-lg); overflow: hidden; z-index: 0;
+  box-shadow: var(--shadow); outline: 1px solid var(--gold-line); outline-offset: 5px; background: var(--path);
+}
+.tree-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tree-list li { display: grid; grid-template-columns: 14px 1fr 30% auto; gap: 10px; align-items: center; }
+.tree-list .swatch { width: 14px; height: 14px; border-radius: 50%; }
+.tree-list .tree-name strong { display: block; font-size: .95rem; line-height: 1.2; }
+.tree-list .tree-name small { color: var(--ink-soft); font-size: .76rem; }
+.tree-list .bar { height: 8px; border-radius: 4px; background: var(--path); overflow: hidden; }
+.tree-list .bar span { display: block; height: 100%; border-radius: 4px; }
+.tree-list .count { font-weight: 700; font-size: .9rem; color: var(--grass-700); min-width: 2.5em; text-align: right; }
+.tree-list .others strong { font-weight: 600; color: var(--ink-soft); }
+@media (max-width: 860px) { .tree-layout { grid-template-columns: 1fr; } .tree-map { height: 380px; } }
+
 /* ---------- Instagram ---------- */
 .insta-band { padding-bottom: clamp(40px, 6vw, 64px); }
 .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
