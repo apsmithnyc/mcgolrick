@@ -1,0 +1,337 @@
+{
+ "source": "Friends of McGolrick Community Calendar (public iCal feed)",
+ "timeZone": "America/New_York",
+ "updated": "2026-12-28T23:26:42+00:00",
+ "events": [
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-01-02T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-01-02T09:00:00-05:00",
+   "end": "2027-01-02T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-01-09T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-01-09T09:00:00-05:00",
+   "end": "2027-01-09T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "710ps67j36qahdfekhebp2qiqp@google.com_2027-01-10T10:00:00-05:00",
+   "title": "January Clean Up",
+   "start": "2027-01-10T10:00:00-05:00",
+   "end": "2027-01-10T12:00:00-05:00",
+   "allDay": false,
+   "location": "",
+   "description": "",
+   "recurring": false
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-01-16T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-01-16T09:00:00-05:00",
+   "end": "2027-01-16T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-01-23T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-01-23T09:00:00-05:00",
+   "end": "2027-01-23T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-01-30T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-01-30T09:00:00-05:00",
+   "end": "2027-01-30T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-02-06T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-02-06T09:00:00-05:00",
+   "end": "2027-02-06T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "3iuv0kcd36gm29jpjomajcvnsf@google.com_2027-02-07T10:00:00-05:00",
+   "title": "February Clean Up",
+   "start": "2027-02-07T10:00:00-05:00",
+   "end": "2027-02-07T12:00:00-05:00",
+   "allDay": false,
+   "location": "",
+   "description": "",
+   "recurring": false
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-02-13T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-02-13T09:00:00-05:00",
+   "end": "2027-02-13T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-02-20T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-02-20T09:00:00-05:00",
+   "end": "2027-02-20T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-02-27T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-02-27T09:00:00-05:00",
+   "end": "2027-02-27T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-03-06T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-03-06T09:00:00-05:00",
+   "end": "2027-03-06T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "0l4md966qm07ae33vg7aka1skr@google.com_2027-03-06T10:00:00-05:00",
+   "title": "March Clean Up + TreeLC",
+   "start": "2027-03-06T10:00:00-05:00",
+   "end": "2027-03-06T12:00:00-05:00",
+   "allDay": false,
+   "location": "",
+   "description": "",
+   "recurring": false
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-03-13T09:00:00-05:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-03-13T09:00:00-05:00",
+   "end": "2027-03-13T10:00:00-05:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-03-20T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-03-20T09:00:00-04:00",
+   "end": "2027-03-20T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-03-27T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-03-27T09:00:00-04:00",
+   "end": "2027-03-27T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-04-03T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-04-03T09:00:00-04:00",
+   "end": "2027-04-03T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-04-10T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-04-10T09:00:00-04:00",
+   "end": "2027-04-10T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-04-17T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-04-17T09:00:00-04:00",
+   "end": "2027-04-17T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "7f9ijvkb23k9aag7iuoj0qe8lq@google.com_2027-04-17T10:00:00-04:00",
+   "title": "April Clean Up",
+   "start": "2027-04-17T10:00:00-04:00",
+   "end": "2027-04-17T12:00:00-04:00",
+   "allDay": false,
+   "location": "",
+   "description": "",
+   "recurring": false
+  },
+  {
+   "id": "2srbsvlpqc5hqo43ucgsjdl24n@google.com_2027-04-17T11:00:00-04:00",
+   "title": "Earth Day",
+   "start": "2027-04-17T11:00:00-04:00",
+   "end": "2027-04-17T14:00:00-04:00",
+   "allDay": false,
+   "location": "",
+   "description": "",
+   "recurring": false
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-04-24T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-04-24T09:00:00-04:00",
+   "end": "2027-04-24T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-05-01T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-05-01T09:00:00-04:00",
+   "end": "2027-05-01T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-05-08T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-05-08T09:00:00-04:00",
+   "end": "2027-05-08T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-05-15T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-05-15T09:00:00-04:00",
+   "end": "2027-05-15T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-05-22T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-05-22T09:00:00-04:00",
+   "end": "2027-05-22T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "6t62lrk1stqjlqaag58qce9kme@google.com_2027-05-23T10:00:00-04:00",
+   "title": "May Clean Up",
+   "start": "2027-05-23T10:00:00-04:00",
+   "end": "2027-05-23T12:00:00-04:00",
+   "allDay": false,
+   "location": "",
+   "description": "",
+   "recurring": false
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-05-29T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-05-29T09:00:00-04:00",
+   "end": "2027-05-29T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-06-05T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-06-05T09:00:00-04:00",
+   "end": "2027-06-05T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-06-12T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-06-12T09:00:00-04:00",
+   "end": "2027-06-12T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "48d1pt77bim3ipbbmmcuqqvlbs@google.com_2027-06-13T10:00:00-04:00",
+   "title": "June Clean Up",
+   "start": "2027-06-13T10:00:00-04:00",
+   "end": "2027-06-13T12:00:00-04:00",
+   "allDay": false,
+   "location": "",
+   "description": "",
+   "recurring": false
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-06-19T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-06-19T09:00:00-04:00",
+   "end": "2027-06-19T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  },
+  {
+   "id": "199f3l9q7hvoceph4ujs1tf874@google.com_2027-06-26T09:00:00-04:00",
+   "title": "McGolrick Bird Club",
+   "start": "2027-06-26T09:00:00-04:00",
+   "end": "2027-06-26T10:00:00-04:00",
+   "allDay": false,
+   "location": "Russell Street & Driggs Avenue, Russell St & Driggs Ave, Brooklyn, NY 11222, USA",
+   "description": "",
+   "recurring": true
+  }
+ ]
+}

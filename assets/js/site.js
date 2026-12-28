@@ -11,7 +11,8 @@ const CONFIG = {
     "97427dd7fff255853015c28166c78b0f5d73ff40553d252fe36d4da5028fbdb7@group.calendar.google.com",
 
   // Google Calendar API key (browser key). See README.md → "Calendar setup".
-  // Leave empty to use the FALLBACK_EVENTS snapshot below.
+  // Optional. Without a key the site reads data/events.json, which a GitHub Action
+  // syncs from the public calendar feed every few hours.
   apiKey: "",
 
   timeZone: "America/New_York",
@@ -271,6 +272,31 @@ async function loadEvents() {
       console.warn("[McGolrick] Couldn't load Google Calendar, using snapshot.", err);
     }
   }
+  // Default: data/events.json, synced from the public calendar every few hours by a
+  // GitHub Action (.github/workflows/sync-calendar.yml). No API key needed.
+  try {
+    const res = await fetch("data/events.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`events.json ${res.status}`);
+    const data = await res.json();
+    const toDate = (v, allDay) => new Date(allDay ? v + "T00:00:00" : v);
+    const list = (data.events || [])
+      .map((it) => normalize({
+        id: it.id,
+        title: it.title || "Untitled event",
+        start: toDate(it.start, it.allDay),
+        end: toDate(it.end, it.allDay),
+        allDay: !!it.allDay,
+        location: it.location || "",
+        description: it.description || "",
+        recurring: !!it.recurring,
+      }))
+      .filter((ev) => ev.end > now);
+    if (list.length) return list;
+  } catch (err) {
+    console.warn("[McGolrick] Couldn't load synced events.json, using snapshot.", err);
+  }
+
+  // Last resort: the built-in snapshot below
   return FALLBACK_EVENTS.map(([title, s, e, location, recurring], i) =>
     normalize({ id: "fb" + i, title, start: new Date(s), end: new Date(e), allDay: false, location, description: "", recurring })
   ).filter((ev) => ev.end > now);

@@ -20,6 +20,8 @@ newsletter.html             Redirects to #subscribe (old URL)
 events-1.html               Redirects to events.html (old URL)
 assets/css/site.css         All styles
 assets/js/site.js           Header, footer, settings, calendar logic
+data/events.json            Upcoming events, synced from Google Calendar by .github/workflows/sync-calendar.yml
+scripts/fetch_events.py     The sync script (runs in GitHub Actions)
 images/park-illustration.webp
 ```
 
@@ -36,19 +38,14 @@ images/park-illustration.webp
 
 **Change the nav, footer, email, or donate link:** edit the top of `assets/js/site.js`. The header and footer are defined once there and appear on every page.
 
-## Calendar setup (one time, about 5 minutes)
+## Calendar sync (automatic, no key needed)
 
-Until an API key is added, the site uses a snapshot of the calendar taken Dec 23, 2026. To make it live:
+A GitHub Action (`.github/workflows/sync-calendar.yml`) reads the **public** Google Calendar feed every 3 hours and saves upcoming events to `data/events.json`, which the site reads. New or changed events show up on the site within a few hours.
 
-1. Go to <https://console.cloud.google.com/>, create a project (e.g. "mcgolrick-site").
-2. **APIs & Services → Library**: enable the **Google Calendar API**.
-3. **APIs & Services → Credentials → Create credentials → API key**.
-4. Restrict the key:
-   - *Application restrictions* → **Websites**: add `mcgolrick.org/*`, `www.mcgolrick.org/*`, and `<your-github-username>.github.io/*`
-   - *API restrictions* → **Google Calendar API** only
-5. Paste the key into `apiKey: ""` near the top of `assets/js/site.js`.
-
-The key will be visible in the page source. That's normal for this kind of key, and the restrictions above stop anyone else from using it. The calendar must stay **public** (it is today).
+- To sync right away: GitHub repo → **Actions** → *Sync calendar* → **Run workflow**.
+- The calendar must stay **public** (Calendar settings → Access permissions → "Make available to public").
+- GitHub pauses scheduled jobs in repos with no activity for 60 days; if that happens, the Actions tab shows a button to re-enable it.
+- Optional: a Google Calendar API key in `apiKey` (top of `assets/js/site.js`) makes the site read the calendar live instead.
 
 ## Instagram feed (optional, about 5 minutes)
 
