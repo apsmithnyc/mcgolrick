@@ -198,6 +198,8 @@ function renderFooter() {
         <ul>
           <li><a href="events.html">Events calendar</a></li>
           <li><a href="index.html#volunteer">Volunteer</a></li>
+          <li><a href="signin.html">Volunteer sign-in</a></li>
+          <li class="footer-note"><a href="signin-poster.html">Organizers: print the sign-in poster</a></li>
           <li><a href="index.html#subscribe">Newsletter</a></li>
           <li><a href="nature.html">Nature &amp; trees</a></li>
           <li><a href="park-care.html">Park care &amp; 311 reports</a></li>

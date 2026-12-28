@@ -813,6 +813,14 @@ figure.history-print { margin: 0; }
 .impact-title { font-weight: 700; color: var(--grass-700); margin: 0 0 4px; font-size: .95rem; }
 .impact .stat-row { border-top: 0; padding-top: 0; margin: 0; }
 .signin-note { font-size: .88rem; margin: 8px 0 0 !important; color: var(--ink-soft); }
+.signin-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap;
+  margin: 18px 0 22px; padding: 14px 18px;
+  background: #fdf3dc; border: 1px solid rgba(201, 141, 18, .3); border-radius: var(--radius);
+}
+.signin-cta strong { display: block; color: var(--ink); }
+.signin-cta span { font-size: .92rem; color: var(--ink-soft); }
+.site-footer .footer-note a { font-size: .85rem; opacity: .75; }
 
 /* ---------- Homepage nature teaser ---------- */
 .nature-teaser { background: var(--leaf-soft); border-top: 1px solid rgba(74, 127, 44, .18); border-bottom: 1px solid rgba(74, 127, 44, .18); }
