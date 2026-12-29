@@ -653,6 +653,58 @@ async function renderImpact() {
 }
 
 /* ---------------------------------------------------------
+   "Add to Home Screen" tip (phones only, homepage only, dismissible)
+   --------------------------------------------------------- */
+const SHARE_ICON = `<svg class="share-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+function setupInstallTip() {
+  if (document.body.dataset.page !== "home") return;
+  const KEY = "fomp-install-tip-dismissed";
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(KEY) === "1"; } catch { /* storage blocked */ }
+  if (standalone || dismissed) return;
+
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isPhone = isIOS || /Android/.test(ua);
+  if (!isPhone) return;
+
+  const show = (inner) => {
+    const tip = document.createElement("div");
+    tip.className = "install-tip";
+    tip.setAttribute("role", "dialog");
+    tip.setAttribute("aria-label", "Add McGolrick Park to your Home Screen");
+    tip.innerHTML = `<img src="images/icon-192.png" alt="" width="44" height="44">
+      <div class="install-text"><strong>Keep McGolrick Park on your phone</strong>${inner}</div>
+      <button class="install-close" type="button" aria-label="Dismiss">×</button>`;
+    document.body.appendChild(tip);
+    requestAnimationFrame(() => tip.classList.add("show"));
+    const close = () => {
+      tip.classList.remove("show");
+      setTimeout(() => tip.remove(), 300);
+      try { localStorage.setItem(KEY, "1"); } catch { /* ignore */ }
+    };
+    tip.querySelector(".install-close").addEventListener("click", close);
+    return { tip, close };
+  };
+
+  if (isIOS) {
+    setTimeout(() => show(`<span>Tap ${SHARE_ICON} <b>Share</b>, then <b>Add to Home Screen</b>.</span>`), 2500);
+  } else {
+    // Android/Chrome: offer the browser's own install prompt when it's available
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      const { tip, close } = show(`<span>Add it to your Home Screen for quick access.</span><button class="btn btn-donate btn-sm install-go" type="button">Install</button>`);
+      tip.querySelector(".install-go").addEventListener("click", async () => {
+        e.prompt();
+        try { await e.userChoice; } catch { /* ignore */ }
+        close();
+      });
+    });
+  }
+}
+
+/* ---------------------------------------------------------
    Small bits
    --------------------------------------------------------- */
 function wireCopyButtons() {
@@ -694,3 +746,4 @@ renderNextCleanup();
 renderInstagram();
 renderNatureTeaser();
 renderImpact();
+setupInstallTip();

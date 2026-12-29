@@ -1,0 +1,14 @@
+{
+  "name": "Friends of McGolrick Park",
+  "short_name": "McGolrick",
+  "description": "Events, volunteering and nature in McGolrick Park, Greenpoint.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#1c3315",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -38,6 +38,10 @@ images/park-illustration.webp
 
 **Change the nav, footer, email, or donate link:** edit the top of `assets/js/site.js`. The header and footer are defined once there and appear on every page.
 
+## Phone home-screen icon
+
+People can add the site to their phone like an app (iPhone: Safari → Share → Add to Home Screen; Android: Chrome → ⋮ → Install app). The icon is `images/app-icon.svg` (PNG sizes in `images/icon-*.png` and `images/apple-touch-icon.png`), and `manifest.webmanifest` sets the name and colors. On phones, the homepage shows a one-time, dismissible tip explaining how.
+
 ## Calendar sync (automatic, no key needed)
 
 A GitHub Action (`.github/workflows/sync-calendar.yml`) reads the **public** Google Calendar feed every 3 hours and saves upcoming events to `data/events.json`, which the site reads. New or changed events show up on the site within a few hours.
