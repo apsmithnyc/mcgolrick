@@ -40,11 +40,12 @@ const CONFIG = {
     "https://www.google.com/maps/place/Msgr.+McGolrick+Park/@40.7244763,-73.9455384,17z/data=!3m1!4b1!4m5!3m4!1s0x89c2594ec9f8eca9:0x502c61b7a733459e!8m2!3d40.7244763!4d-73.9433497",
 };
 
-/* How "What's new" works:
-   - Every upcoming ONE-OFF event (not a repeating series) is featured automatically.
-     So clean ups, Earth Day, special walks, etc. show up on their own.
-   - Add  #featured  anywhere in an event's description to feature a repeating event.
-   - Add  #hide  to keep an event out of "What's new" (it still shows on the calendar).
+/* How "Meet us in the park!" (homepage, formerly "What's new") works:
+   - Shows the three closest upcoming events.
+   - A repeating series (like the weekly Bird Club) counts once, at its next date,
+     so the three cards aren't all the same event.
+   - Add  #hide  to an event's description to keep it out of this section
+     (it still shows on the calendar and event lists).
 */
 
 /* Snapshot of the calendar (Dec 23, 2026), used only when no API key is set
@@ -328,7 +329,8 @@ function normalize(ev) {
   ev.rsvpUrl = findRsvpUrl(ev.description);
   ev.descText = cleanDescription(ev.description);
   ev.featured = !/#hide\b/i.test(ev.description) && (!ev.recurring || /#featured\b/i.test(ev.description));
-  ev.location = ev.location || DEFAULT_LOCATION;
+  // Calendar feeds often append the full street address; keep the short place name
+  ev.location = (ev.location || "").split(",")[0].trim() || DEFAULT_LOCATION;
   ev.addUrl = googleTemplateUrl(ev);
   return ev;
 }
@@ -404,8 +406,18 @@ async function renderWhatsNew() {
   const el = document.querySelector("[data-whats-new]");
   if (!el) return;
   const events = await getEvents();
-  let items = events.filter((e) => e.featured).slice(0, 3);
-  if (!items.length) items = events.slice(0, 1);
+  const seenSeries = new Set();
+  const items = [];
+  for (const ev of events) {
+    if (/#hide\b/i.test(ev.description)) continue;
+    if (ev.recurring) {
+      const key = ev.title.toLowerCase();
+      if (seenSeries.has(key)) continue;
+      seenSeries.add(key);
+    }
+    items.push(ev);
+    if (items.length === 3) break;
+  }
   if (!items.length) {
     el.innerHTML = `<div class="empty-note">Nothing new on the calendar just yet. <a href="#subscribe">Subscribe</a> and we'll let you know what's next.</div>`;
     return;

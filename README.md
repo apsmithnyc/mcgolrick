@@ -3,7 +3,7 @@
 A plain HTML/CSS/JS site with no build step, ready for GitHub Pages.
 
 ```
-index.html                  Homepage: hero map, What's new, program tiles, calendar, donate, volunteer, subscribe
+index.html                  Homepage: hero, Meet us in the park! (next 3 events), program tiles, calendar, donate, volunteer, subscribe
 events.html                 Full calendar with filters
 mcgolrick-bird-club.html    Program pages (file names match the old Squarespace URLs,
 mcgolrick-nature-walks.html  so links like mcgolrick.org/mcgolrick-bird-club keep working)
@@ -30,8 +30,8 @@ images/park-illustration.webp
 **Add an event or news item:** add it to the Google Calendar. That's it.
 
 - Upcoming events show up automatically on the homepage list, the Events page, and the matching program page.
-- **What's new** shows the next 3 *one-off* events (anything that isn't a repeating series), so clean ups, Earth Day, and special walks appear on their own.
-- To feature a repeating event, put `#featured` in its description. To keep an event out of What's new, put `#hide` in its description.
+- **Meet us in the park!** (homepage) shows the 3 closest upcoming events. A repeating series like the weekly Bird Club counts once, at its next date.
+- To keep an event out of that section, put `#hide` in its description (it still shows on the Events page).
 - The event *title* decides its color, link, and program page: anything with "Bird" goes to Bird Club, "Clean" goes to Clean Ups, "Walk" goes to Nature Walks, "Art"/"Plein" goes to Art Club, and "Meditation" goes to Meditation. You can edit these rules in the `KINDS` list in `assets/js/site.js`.
 - Text in an event's description shows on the site, so write it for the public.
 - **RSVPs:** make the event in Luma, Eventbrite or a Google Form, then paste its link in the Google Calendar event's description, e.g. `RSVP: https://lu.ma/...`. The site shows an **RSVP** button on that event (homepage, Events page, program pages). Luma/Eventbrite handle sign-ups, QR check-in, reminders and messaging attendees if an event is rained out.
